@@ -14,15 +14,15 @@ interface ProjectButtonProps {
 type Project = {
   name: string;
   description: string;
-  image: string;
+  image?: string;
   buttons: ProjectButtonProps[];
 };
 
 const projects: Project[] = [
   {
     name: 'VSCode-EDAcation',
-    description: 'Our flagship project: a single, easy-to-use VSCode extension to use all of our tools.',
-    image: 'https://placehold.co/640x360?text=Project+One',
+    description: 'Our flagship project: a single, easy-to-use VSCode extension for digital hardware design.',
+    // image: 'https://placehold.co/640x360?text=Project+One',
     buttons: [
       {
         label: 'View on Marketplace',
@@ -39,7 +39,7 @@ const projects: Project[] = [
   {
     name: 'Nextpnr Viewer',
     description: 'A web-based viewer for Nextpnr design files, making it easy to visualize FPGA designs right in your browser.',
-    image: 'https://placehold.co/640x360?text=Project+Two',
+    // image: 'https://placehold.co/640x360?text=Project+Two',
     buttons: [
       {
         label: 'Try the Web App',
@@ -61,7 +61,7 @@ const projects: Project[] = [
   {
     name: 'Pin Constraint Editor',
     description: 'An easy-to-use VSCode extension to edit pin constraint files (.pcf, .lpf, .cst) for various FPGAs.',
-    image: 'https://placehold.co/640x360?text=Project+Three',
+    // image: 'https://placehold.co/640x360?text=Project+Three',
     buttons: [
       {
         label: 'View on Marketplace',
@@ -78,7 +78,7 @@ const projects: Project[] = [
   {
     name: 'EDAcation',
     description: 'A JavaScript library and CLI for working with EDAcation projects.',
-    image: 'https://placehold.co/640x360?text=Project+Four',
+    // image: 'https://placehold.co/640x360?text=Project+Four',
     buttons: [
       {
         label: 'View on NPM',
@@ -95,7 +95,7 @@ const projects: Project[] = [
   {
     name: 'Native FPGA Tools',
     description: 'Minimal bundles to instantly run Yosys, Nextpnr, and other tools natively on Windows, macOS, and Linux.',
-    image: 'https://placehold.co/640x360?text=Project+Five',
+    // image: 'https://placehold.co/640x360?text=Project+Five',
     buttons: [
       {
         label: 'View on GitHub',
@@ -123,12 +123,14 @@ export default function Projects(): ReactNode {
           <div className={styles.grid}>
             {projects.map((project) => (
               <article key={project.name} className={styles.card}>
-                <img
-                  className={styles.cardImage}
-                  src={project.image}
-                  alt={`${project.name} preview`}
-                  loading="lazy"
-                />
+                {project.image && (
+                  <img
+                    className={styles.cardImage}
+                    src={project.image}
+                    alt={`${project.name} preview`}
+                    loading="lazy"
+                  />
+                )}
                 <div className={styles.cardBody}>
                   <Heading as="h2" className={styles.cardTitle}>
                     {project.name}
