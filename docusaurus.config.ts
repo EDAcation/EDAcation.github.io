@@ -63,19 +63,7 @@ const config: Config = {
           type: "docSidebar",
           sidebarId: "tutorialSidebar",
           position: "left",
-          label: "Docs",
-        },
-        {
-          type: "doc",
-          docId: "get-started/installation",
-          label: "Get Started",
-          position: "left",
-        },
-        {
-          type: "doc",
-          docId: "reference/tasks",
-          label: "Reference",
-          position: "left",
+          label: "Documentation",
         },
         {
           to: "/projects",
@@ -101,7 +89,7 @@ const config: Config = {
             },
             {
               label: "Reference",
-              to: "/docs/reference/tasks",
+              to: "/docs/category/reference",
             },
             {
               label: "Troubleshooting",
@@ -110,11 +98,32 @@ const config: Config = {
           ],
         },
         {
+          title: "VSCode Extensions",
+          items: [
+            {
+              label: "EDAcation",
+              href: "https://marketplace.visualstudio.com/items?itemName=edacation.edacation",
+            },
+            {
+              label: "Pin Constraint Editor",
+              href: "https://marketplace.visualstudio.com/items?itemName=edacation.pincfg-editor",
+            },
+          ],
+        },
+        {
           title: "More",
           items: [
             {
               label: "GitHub",
-              href: "https://github.com/EDAcation/EDAcation.github.io",
+              href: "https://github.com/EDAcation",
+            },
+            {
+              label: "Nextpnr Viewer",
+              href: "https://edacation.github.io/nextpnr-viewer/",
+            },
+            {
+              label: "FPGA Tool bundles",
+              href: "https://github.com/EDAcation/native-fpga-tools/releases",
             },
           ],
         },
@@ -124,6 +133,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
+      additionalLanguages: ["verilog", "vhdl"],
     },
   } satisfies Preset.ThemeConfig,
 };
