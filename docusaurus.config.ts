@@ -128,7 +128,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} EDAcation. Made with ❤️ at the <a href="https://www.utwente.nl" target="_blank" rel="noopener noreferrer">University of Twente</a>.`,
+      copyright: `Copyright © ${new Date().getFullYear()} EDAcation.`,
     },
     prism: {
       theme: prismThemes.github,
